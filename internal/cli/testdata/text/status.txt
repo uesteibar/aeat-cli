@@ -1,0 +1,9 @@
+$ aeat status
+Broker en marcha · dev · desarrollo (AEAT falsa)
+
+Certificado   APELLIDO NOMBRE · •••••001R
+              AC PRUEBAS FAKE AEAT · RSA 2048 · caduca el 1 dic 2027 (N días)
+Caller        dev
+Comparecer    no
+Certificados  no
+Autorización  permanente

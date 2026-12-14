@@ -1,0 +1,35 @@
+
+  ▄▀▀▄ █▀▀▀ ▄▀▀▄ ▀██▀     ▄▀▀▀ █    ██
+  █▄▄█ █▀▀  █▄▄█  ██  ▀▀▀ █    █    ██
+  ▀  ▀ ▀▀▀▀ ▀  ▀  ▀▀       ▀▀▀ ▀▀▀▀ ▀▀
+  Hacienda somos todos. Hasta los agentes.
+
+✓ Idioma  Español
+✓ Esta máquina  systemd 257 · TPM2 · disco cifrado · certificado en memoria
+
+aeat guarda tu certificado en un broker. Quien use aeat-cli le pide acciones;
+nunca ve la clave.
+
+✓ Autorización  permanente
+✓ Uso  en esta máquina
+✓ Pueden usar aeat  agent
+✓ Comparecer  no
+✓ Certificados  no
+✓ Certificado  APELLIDO APELLIDO NOMBRE  •••••999R · caduca el 30 oct 2028
+✓ Clave guardada en el TPM; no se puede exportar
+✓ Broker en marcha
+✓ Prueba con la AEAT  2 notificaciones pendientes; la primera vence el 17 dic
+✓ .p12 borrado
+
+Listo. Ahora, como agent:
+  aeat notifications list --pending
+
+Dale esto a tu agente:
+
+Con `aeat` puedes tratar con la AEAT por mí: notificaciones, declaraciones, comprobación de NIF. Lee primero `aeat agent-guide`.
+`aeat notifications comparecer` abre una notificación, un acto legal: hazlo solo cuando yo te lo pida.
+Nunca tendrás mi certificado digital. No lo pidas ni lo busques.
+
+Comparecer: no  → sudo aeat config set notifications.comparecer on
+Certificados: no  → sudo aeat config set certificates.request on
+! Tu sesión abierta aún no tiene el grupo aeat: cierra sesión y vuelve a entrar.

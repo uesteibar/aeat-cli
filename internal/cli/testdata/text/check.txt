@@ -1,0 +1,9 @@
+$ aeat notifications check
+4 para revisar
+
+id             motivo  tipo          último día        asunto
+0000000000002  nuevo   notificación  26 nov · vencido  Liquidacion provisional de…
+0000000000001  nuevo   notificación  9 dic · 8 días    Requerimiento de prueba
+0000000000005  nuevo   comunicación  -                 Comunicacion anulada de pr…
+0000000000004  nuevo   comunicación  -                 Comunicacion informativa d…
+[exit 10]

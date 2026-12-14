@@ -1,0 +1,4 @@
+$ aeat notifications shwo
+✗ Comando desconocido: notifications shwo.
+→ aeat --help
+[exit 2]

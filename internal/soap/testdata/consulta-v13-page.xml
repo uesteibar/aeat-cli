@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Official example "Respuesta de ejemplo, Con version 1.3", section 4.3.1.
+     Changes: the closing tag of ClavePaginacion is fixed (the document has
+     </pc:ClavePaginacion>), the dates are joined on one line, and the
+     XXXXXXXXX placeholders are fictitious NIFs. -->
+<env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/"
+xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xmlns:rc="https://www2.agenciatributaria.gob.es/static_files/common/dep/aduanas/es/aeat/gnno/jdit/ws/RespuestaConsulta.xsd">
+        <env:Header/>
+        <env:Body>
+                <rc:RespuestaConsulta>
+                        <rc:Version>1.3</rc:Version>
+                        <rc:ClavePaginacion>1</rc:ClavePaginacion>
+                        <rc:Envios>
+                                <rc:Envio>
+                                        <rc:NumeroCertificado>2319486500018</rc:NumeroCertificado>
+                                        <rc:Rol>A</rc:Rol>
+                                        <rc:Estado>A</rc:Estado>
+                                        <rc:MetadatosPublicos>
+                                                <rc:TipoEnvio>N</rc:TipoEnvio>
+                                                <rc:FechaPuestaDisposicion>2023-01-02T10:34:53</rc:FechaPuestaDisposicion>
+                                                <rc:Asunto>Notificación administrativa</rc:Asunto>
+                                                <rc:NifTitular>00000001R</rc:NifTitular>
+                                                <rc:NifDestinatario>00000002W</rc:NifDestinatario>
+                                        </rc:MetadatosPublicos>
+                                </rc:Envio>
+                                <rc:Envio>
+                                        <rc:NumeroCertificado>2319979900012</rc:NumeroCertificado>
+                                        <rc:Rol>T</rc:Rol>
+                                        <rc:Estado>P</rc:Estado>
+                                        <rc:MetadatosPublicos>
+                                                <rc:TipoEnvio>C</rc:TipoEnvio>
+                                                <rc:FechaPuestaDisposicion>2023-01-02T10:31:50</rc:FechaPuestaDisposicion>
+                                                <rc:Asunto>Comunicación informativa</rc:Asunto>
+                                                <rc:NifTitular>00000001R</rc:NifTitular>
+                                                <rc:NifDestinatario>00000001R</rc:NifDestinatario>
+                                        </rc:MetadatosPublicos>
+                                </rc:Envio>
+                        </rc:Envios>
+                        <rc:CodRespuesta>00</rc:CodRespuesta>
+                        <rc:MsgRespuesta>Respuesta correcta</rc:MsgRespuesta>
+                </rc:RespuestaConsulta>
+        </env:Body>
+</env:Envelope>

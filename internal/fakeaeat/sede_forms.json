@@ -1,0 +1,1468 @@
+[
+ {
+  "code": "G304",
+  "name": "corriente",
+  "path": "/wlpl/EMCE-JDIT/ECOTInternetCiudadanosServlet",
+  "status": 200,
+  "final_path": "/wlpl/EMCE-JDIT/ECOTInternetCiudadanosServlet",
+  "action": "/wlpl/EMCE-JDIT/ECOTInternetCiudadanosServlet",
+  "fields": [
+   {
+    "name": "fTipoRepresentacion",
+    "type": "radio",
+    "options": [
+     {
+      "value": "1",
+      "label": "En nombre propio",
+      "checked": true
+     },
+     {
+      "value": "2",
+      "label": "En representación de terceros"
+     }
+    ]
+   },
+   {
+    "name": "fNifT",
+    "type": "text",
+    "label": "NIF/NIE"
+   },
+   {
+    "name": "fNombreT",
+    "type": "text",
+    "label": "Apellidos y nombre / Razón social (obligatorio completar si el titular es una persona física)"
+   },
+   {
+    "name": "fTipoCertificado",
+    "type": "radio",
+    "options": [
+     {
+      "value": "C1",
+      "label": "Encontrarse al corriente de las obligaciones tributarias para contratar con el sector público",
+      "checked": true
+     },
+     {
+      "value": "T1",
+      "label": "Encontrarse al corriente de las obligaciones tributarias para obtener autorizaciones de transporte"
+     },
+     {
+      "value": "B1",
+      "label": "Encontrarse al corriente de las obligaciones tributarias para obtener subvenciones públicas"
+     },
+     {
+      "value": "E1",
+      "label": "Encontrarse al corriente de las obligaciones tributarias para obtener autorizaciones de trabajo/residencia por extranjeros"
+     },
+     {
+      "value": "G1",
+      "label": "Encontrarse al corriente de las obligaciones tributarias. Genérico (finalidad distinta de las 4 anteriores)"
+     }
+    ]
+   },
+   {
+    "name": "fMomentoDeterminacionEcot",
+    "type": "radio",
+    "options": [
+     {
+      "value": "1",
+      "label": "En la fecha actual",
+      "checked": true
+     },
+     {
+      "value": "0",
+      "label": "En una fecha pasada"
+     }
+    ]
+   },
+   {
+    "name": "fFechaPasada",
+    "type": "text",
+    "label": "Fecha pasada"
+   },
+   {
+    "name": "fAccion",
+    "type": "hidden",
+    "value_len": 1
+   },
+   {
+    "name": "fIslw",
+    "type": "hidden",
+    "value_len": 16
+   }
+  ],
+  "buttons": [
+   "Volver(button)",
+   "Limpiar(button)",
+   "validarSolicitud(submit)"
+  ]
+ },
+ {
+  "code": "G306",
+  "name": "irpf",
+  "path": "/wlpl/CERE-EMCE/InternetServlet",
+  "status": 200,
+  "final_path": "/wlpl/CERE-EMCE/InternetServlet",
+  "action": "/wlpl/CERE-EMCE/InternetServlet",
+  "fields": [
+   {
+    "name": "fTipoRepresentacion",
+    "type": "radio",
+    "options": [
+     {
+      "value": "1",
+      "label": "En nombre propio",
+      "checked": true
+     },
+     {
+      "value": "2",
+      "label": "En representación de terceros"
+     }
+    ]
+   },
+   {
+    "name": "fNifT",
+    "type": "text",
+    "label": "NIF/NIE"
+   },
+   {
+    "name": "fNombreT",
+    "type": "text",
+    "label": "Apellidos y nombre"
+   },
+   {
+    "name": "fAccion",
+    "type": "hidden",
+    "value_len": 1
+   },
+   {
+    "name": "fIslw",
+    "type": "hidden",
+    "value_len": 16
+   },
+   {
+    "name": "fEjercicio",
+    "type": "select",
+    "label": "* Ejercicio Fiscal",
+    "options": [
+     {
+      "value": "2025",
+      "label": "2025"
+     },
+     {
+      "value": "2024",
+      "label": "2024"
+     },
+     {
+      "value": "2023",
+      "label": "2023"
+     },
+     {
+      "value": "2022",
+      "label": "2022"
+     }
+    ]
+   }
+  ],
+  "buttons": [
+   "Volver(button)",
+   "Limpiar(button)",
+   "validarSolicitud(submit)"
+  ]
+ },
+ {
+  "code": "G305",
+  "name": "residencia",
+  "path": "/wlpl/EMCE-JDIT/ServletResFiscalInternet",
+  "status": 200,
+  "final_path": "/wlpl/EMCE-JDIT/ServletResFiscalInternet",
+  "action": "/wlpl/EMCE-JDIT/ServletResFiscalInternet",
+  "fields": [
+   {
+    "name": "fTipoRepresentacion",
+    "type": "radio",
+    "options": [
+     {
+      "value": "1",
+      "label": "En nombre propio",
+      "checked": true
+     },
+     {
+      "value": "2",
+      "label": "En representación de terceros"
+     }
+    ]
+   },
+   {
+    "name": "fNifT",
+    "type": "text",
+    "label": "NIF/NIE"
+   },
+   {
+    "name": "fNombreT",
+    "type": "text",
+    "label": "Apellidos y nombre / Razón social (obligatorio completar si el titular es una persona física)"
+   },
+   {
+    "name": "fModelo",
+    "type": "radio",
+    "options": [
+     {
+      "value": "R1",
+      "label": "General"
+     },
+     {
+      "value": "R2",
+      "label": "Específico para el artículo 2 de la Directiva 2011/96/UE"
+     }
+    ]
+   },
+   {
+    "name": "fAccion",
+    "type": "hidden",
+    "value_len": 1
+   },
+   {
+    "name": "fIslw",
+    "type": "hidden",
+    "value_len": 16
+   },
+   {
+    "name": "fPais",
+    "type": "select",
+    "label": "Seleccione país de convenio con España o \"Sin convenio\" si no lo tiene",
+    "options": [
+     {
+      "value": "",
+      "label": ""
+     },
+     {
+      "value": "000",
+      "label": "Sin Convenio"
+     },
+     {
+      "value": "70",
+      "label": "ALBANIA"
+     },
+     {
+      "value": "4",
+      "label": "ALEMANIA"
+     },
+     {
+      "value": "43",
+      "label": "ANDORRA"
+     },
+     {
+      "value": "632",
+      "label": "ARABIA SAUDI"
+     },
+     {
+      "value": "208",
+      "label": "ARGELIA"
+     },
+     {
+      "value": "528",
+      "label": "ARGENTINA"
+     },
+     {
+      "value": "77",
+      "label": "ARMENIA"
+     },
+     {
+      "value": "800",
+      "label": "AUSTRALIA"
+     },
+     {
+      "value": "38",
+      "label": "AUSTRIA"
+     },
+     {
+      "value": "78",
+      "label": "AZERBAIYAN"
+     },
+     {
+      "value": "469",
+      "label": "BARBADOS"
+     },
+     {
+      "value": "17",
+      "label": "BELGICA"
+     },
+     {
+      "value": "73",
+      "label": "BIELORRUSIA"
+     },
+     {
+      "value": "516",
+      "label": "BOLIVIA"
+     },
+     {
+      "value": "93",
+      "label": "BOSNIA-HERZEGOVINA"
+     },
+     {
+      "value": "508",
+      "label": "BRASIL"
+     },
+     {
+      "value": "68",
+      "label": "BULGARIA"
+     },
+     {
+      "value": "247",
+      "label": "CABO VERDE, REPUBLICA DE"
+     },
+     {
+      "value": "404",
+      "label": "CANADA"
+     },
+     {
+      "value": "644",
+      "label": "CATAR"
+     },
+     {
+      "value": "61",
+      "label": "CHECA, REPUBLICA"
+     },
+     {
+      "value": "512",
+      "label": "CHILE"
+     },
+     {
+      "value": "720",
+      "label": "CHINA"
+     },
+     {
+      "value": "600",
+      "label": "CHIPRE"
+     },
+     {
+      "value": "480",
+      "label": "COLOMBIA"
+     },
+     {
+      "value": "728",
+      "label": "COREA DEL SUR"
+     },
+     {
+      "value": "436",
+      "label": "COSTA RICA"
+     },
+     {
+      "value": "92",
+      "label": "CROACIA"
+     },
+     {
+      "value": "448",
+      "label": "CUBA"
+     },
+     {
+      "value": "456",
+      "label": "DOMINICANA, REPUBLICA"
+     },
+     {
+      "value": "500",
+      "label": "ECUADOR"
+     },
+     {
+      "value": "220",
+      "label": "EGIPTO"
+     },
+     {
+      "value": "647",
+      "label": "EMIRATOS ARABES UNIDOS"
+     },
+     {
+      "value": "63",
+      "label": "ESLOVAQUIA"
+     },
+     {
+      "value": "91",
+      "label": "ESLOVENIA"
+     },
+     {
+      "value": "400",
+      "label": "ESTADOS UNIDOS DE AMERICA"
+     },
+     {
+      "value": "53",
+      "label": "ESTONIA"
+     },
+     {
+      "value": "708",
+      "label": "FILIPINAS"
+     },
+     {
+      "value": "32",
+      "label": "FINLANDIA"
+     },
+     {
+      "value": "1",
+      "label": "FRANCIA"
+     },
+     {
+      "value": "76",
+      "label": "GEORGIA"
+     },
+     {
+      "value": "9",
+      "label": "GRECIA"
+     },
+     {
+      "value": "740",
+      "label": "HONG-KONG"
+     },
+     {
+      "value": "64",
+      "label": "HUNGRIA"
+     },
+     {
+      "value": "664",
+      "label": "INDIA"
+     },
+     {
+      "value": "700",
+      "label": "INDONESIA"
+     },
+     {
+      "value": "616",
+      "label": "IRAN"
+     },
+     {
+      "value": "7",
+      "label": "IRLANDA"
+     },
+     {
+      "value": "24",
+      "label": "ISLANDIA"
+     },
+     {
+      "value": "624",
+      "label": "ISRAEL"
+     },
+     {
+      "value": "5",
+      "label": "ITALIA"
+     },
+     {
+      "value": "464",
+      "label": "JAMAICA"
+     },
+     {
+      "value": "392",
+      "label": "JAPON"
+     },
+     {
+      "value": "79",
+      "label": "KAZAJSTAN"
+     },
+     {
+      "value": "636",
+      "label": "KUWAIT"
+     },
+     {
+      "value": "54",
+      "label": "LETONIA"
+     },
+     {
+      "value": "55",
+      "label": "LITUANIA"
+     },
+     {
+      "value": "18",
+      "label": "LUXEMBURGO"
+     },
+     {
+      "value": "96",
+      "label": "MACEDONIA DEL NORTE"
+     },
+     {
+      "value": "701",
+      "label": "MALASIA"
+     },
+     {
+      "value": "46",
+      "label": "MALTA"
+     },
+     {
+      "value": "204",
+      "label": "MARRUECOS"
+     },
+     {
+      "value": "412",
+      "label": "MEXICO"
+     },
+     {
+      "value": "74",
+      "label": "MOLDAVIA"
+     },
+     {
+      "value": "288",
+      "label": "NIGERIA"
+     },
+     {
+      "value": "28",
+      "label": "NORUEGA"
+     },
+     {
+      "value": "804",
+      "label": "NUEVA ZELANDA"
+     },
+     {
+      "value": "649",
+      "label": "OMAN"
+     },
+     {
+      "value": "3",
+      "label": "PAISES BAJOS"
+     },
+     {
+      "value": "662",
+      "label": "PAKISTAN"
+     },
+     {
+      "value": "442",
+      "label": "PANAMA"
+     },
+     {
+      "value": "520",
+      "label": "PARAGUAY"
+     },
+     {
+      "value": "60",
+      "label": "POLONIA"
+     },
+     {
+      "value": "10",
+      "label": "PORTUGAL"
+     },
+     {
+      "value": "6",
+      "label": "REINO UNIDO"
+     },
+     {
+      "value": "66",
+      "label": "RUMANIA"
+     },
+     {
+      "value": "75",
+      "label": "RUSIA"
+     },
+     {
+      "value": "428",
+      "label": "SALVADOR, EL"
+     },
+     {
+      "value": "248",
+      "label": "SENEGAL"
+     },
+     {
+      "value": "688",
+      "label": "SERBIA"
+     },
+     {
+      "value": "706",
+      "label": "SINGAPUR"
+     },
+     {
+      "value": "388",
+      "label": "SUDAFRICA"
+     },
+     {
+      "value": "30",
+      "label": "SUECIA"
+     },
+     {
+      "value": "39",
+      "label": "SUIZA"
+     },
+     {
+      "value": "680",
+      "label": "TAILANDIA"
+     },
+     {
+      "value": "82",
+      "label": "TAYIKISTAN"
+     },
+     {
+      "value": "626",
+      "label": "TIMOR LESTE"
+     },
+     {
+      "value": "472",
+      "label": "TRINIDAD Y TOBAGO"
+     },
+     {
+      "value": "212",
+      "label": "TUNEZ"
+     },
+     {
+      "value": "52",
+      "label": "TURQUIA"
+     },
+     {
+      "value": "72",
+      "label": "UCRANIA"
+     },
+     {
+      "value": "524",
+      "label": "URUGUAY"
+     },
+     {
+      "value": "81",
+      "label": "UZBEKISTAN"
+     },
+     {
+      "value": "484",
+      "label": "VENEZUELA"
+     },
+     {
+      "value": "690",
+      "label": "VIETNAM"
+     }
+    ]
+   },
+   {
+    "name": "fPaisUE",
+    "type": "select",
+    "label": "Seleccione país miembro de la UE o \"Sin país\" si no lo necesita",
+    "options": [
+     {
+      "value": "",
+      "label": ""
+     },
+     {
+      "value": "000",
+      "label": "Sin País"
+     },
+     {
+      "value": "4",
+      "label": "ALEMANIA"
+     },
+     {
+      "value": "38",
+      "label": "AUSTRIA"
+     },
+     {
+      "value": "17",
+      "label": "BELGICA"
+     },
+     {
+      "value": "68",
+      "label": "BULGARIA"
+     },
+     {
+      "value": "61",
+      "label": "CHECA, REPUBLICA"
+     },
+     {
+      "value": "600",
+      "label": "CHIPRE"
+     },
+     {
+      "value": "92",
+      "label": "CROACIA"
+     },
+     {
+      "value": "63",
+      "label": "ESLOVAQUIA"
+     },
+     {
+      "value": "91",
+      "label": "ESLOVENIA"
+     },
+     {
+      "value": "53",
+      "label": "ESTONIA"
+     },
+     {
+      "value": "32",
+      "label": "FINLANDIA"
+     },
+     {
+      "value": "1",
+      "label": "FRANCIA"
+     },
+     {
+      "value": "9",
+      "label": "GRECIA"
+     },
+     {
+      "value": "64",
+      "label": "HUNGRIA"
+     },
+     {
+      "value": "7",
+      "label": "IRLANDA"
+     },
+     {
+      "value": "5",
+      "label": "ITALIA"
+     },
+     {
+      "value": "54",
+      "label": "LETONIA"
+     },
+     {
+      "value": "55",
+      "label": "LITUANIA"
+     },
+     {
+      "value": "18",
+      "label": "LUXEMBURGO"
+     },
+     {
+      "value": "46",
+      "label": "MALTA"
+     },
+     {
+      "value": "3",
+      "label": "PAISES BAJOS"
+     },
+     {
+      "value": "60",
+      "label": "POLONIA"
+     },
+     {
+      "value": "10",
+      "label": "PORTUGAL"
+     },
+     {
+      "value": "66",
+      "label": "RUMANIA"
+     },
+     {
+      "value": "30",
+      "label": "SUECIA"
+     }
+    ]
+   }
+  ],
+  "buttons": [
+   "Volver(button)",
+   "Limpiar(button)",
+   "validarSolicitud(submit)"
+  ]
+ },
+ {
+  "code": "G313",
+  "name": "censal",
+  "path": "/wlpl/EMCE-JDIT/ServletSitCenInternet",
+  "status": 200,
+  "final_path": "/wlpl/EMCE-JDIT/ServletSitCenInternet",
+  "action": "/wlpl/EMCE-JDIT/ServletSitCenInternet",
+  "fields": [
+   {
+    "name": "fTipoRepresentacion",
+    "type": "radio",
+    "options": [
+     {
+      "value": "1",
+      "label": "En nombre propio",
+      "checked": true
+     },
+     {
+      "value": "2",
+      "label": "En representación de terceros"
+     }
+    ]
+   },
+   {
+    "name": "fNifT",
+    "type": "text",
+    "label": "NIF/NIE"
+   },
+   {
+    "name": "fNombreT",
+    "type": "text",
+    "label": "Apellidos y nombre / Razón social (obligatorio completar si el titular es una persona física)"
+   },
+   {
+    "name": "fTipoModelo",
+    "type": "radio",
+    "options": [
+     {
+      "value": "C",
+      "label": "General",
+      "checked": true
+     },
+     {
+      "value": "R",
+      "label": "Específico para acreditar la condición de Revendedor (art. 84. Uno. 2º LIVA)"
+     }
+    ]
+   },
+   {
+    "name": "fAccion",
+    "type": "hidden",
+    "value_len": 1
+   },
+   {
+    "name": "fIslw",
+    "type": "hidden",
+    "value_len": 16
+   }
+  ],
+  "buttons": [
+   "Volver(button)",
+   "Limpiar(button)",
+   "validarSolicitud(submit)"
+  ]
+ },
+ {
+  "code": "G309",
+  "name": "iae",
+  "path": "/wlpl/EMCE-JDIT/ServletAaeeGralnternet",
+  "status": 200,
+  "final_path": "/wlpl/EMCE-JDIT/ServletAaeeGralnternet",
+  "action": "/wlpl/EMCE-JDIT/ServletAaeeGralnternet",
+  "fields": [
+   {
+    "name": "fTipoRepresentacion",
+    "type": "radio",
+    "options": [
+     {
+      "value": "1",
+      "label": "En nombre propio",
+      "checked": true
+     },
+     {
+      "value": "2",
+      "label": "En representación de terceros"
+     }
+    ]
+   },
+   {
+    "name": "fNifT",
+    "type": "text",
+    "label": "NIF/NIE"
+   },
+   {
+    "name": "fNombreT",
+    "type": "text",
+    "label": "Apellidos y nombre / Razón social (obligatorio completar si el titular es una persona física)"
+   },
+   {
+    "name": "fAccion",
+    "type": "hidden",
+    "value_len": 1
+   },
+   {
+    "name": "fIslw",
+    "type": "hidden",
+    "value_len": 16
+   },
+   {
+    "name": "fEjercicio",
+    "type": "select",
+    "label": "* Ejercicio Fiscal",
+    "options": [
+     {
+      "value": "2026",
+      "label": "2026"
+     },
+     {
+      "value": "2025",
+      "label": "2025"
+     },
+     {
+      "value": "2024",
+      "label": "2024"
+     },
+     {
+      "value": "2023",
+      "label": "2023"
+     }
+    ]
+   }
+  ],
+  "buttons": [
+   "Volver(button)",
+   "Limpiar(button)",
+   "validarSolicitud(submit)"
+  ]
+ },
+ {
+  "code": "G311",
+  "name": "sujeto-pasivo-iva",
+  "path": "/wlpl/EMCE-JDIT/ServletSolSpivaInternet",
+  "status": 200,
+  "final_path": "/wlpl/EMCE-JDIT/ServletSolSpivaInternet",
+  "action": "/wlpl/EMCE-JDIT/ServletSolSpivaInternet",
+  "fields": [
+   {
+    "name": "fTipoRepresentacion",
+    "type": "radio",
+    "options": [
+     {
+      "value": "1",
+      "label": "En nombre propio",
+      "checked": true
+     },
+     {
+      "value": "2",
+      "label": "En representación de terceros"
+     }
+    ]
+   },
+   {
+    "name": "fNifT",
+    "type": "text",
+    "label": "NIF/NIE"
+   },
+   {
+    "name": "fNombreT",
+    "type": "text",
+    "label": "Apellidos y nombre / Razón social (obligatorio completar si el titular es una persona física)"
+   },
+   {
+    "name": "fEpigrafe",
+    "type": "text",
+    "label": "Epígrafe"
+   },
+   {
+    "name": "fAccion",
+    "type": "hidden",
+    "value_len": 1
+   },
+   {
+    "name": "fIslw",
+    "type": "hidden",
+    "value_len": 16
+   },
+   {
+    "name": "fSeccionTarifa",
+    "type": "select",
+    "label": "Sección de la Tarifa",
+    "options": [
+     {
+      "value": "",
+      "label": ""
+     },
+     {
+      "value": "1",
+      "label": "Empresarial"
+     },
+     {
+      "value": "2",
+      "label": "Profesional"
+     },
+     {
+      "value": "3",
+      "label": "Artística"
+     },
+     {
+      "value": "4",
+      "label": "No económica"
+     }
+    ]
+   }
+  ],
+  "buttons": [
+   "Volver(button)",
+   "Limpiar(button)",
+   "validarSolicitud(submit)"
+  ]
+ },
+ {
+  "code": "G312",
+  "name": "roi",
+  "path": "/wlpl/EMCE-JDIT/ServletRoiInternet",
+  "status": 200,
+  "final_path": "/wlpl/EMCE-JDIT/ServletRoiInternet",
+  "action": "/wlpl/EMCE-JDIT/ServletRoiInternet",
+  "fields": [
+   {
+    "name": "fTipoRepresentacion",
+    "type": "radio",
+    "options": [
+     {
+      "value": "1",
+      "label": "En nombre propio",
+      "checked": true
+     },
+     {
+      "value": "2",
+      "label": "En representación de terceros"
+     }
+    ]
+   },
+   {
+    "name": "fNifT",
+    "type": "text",
+    "label": "NIF/NIE"
+   },
+   {
+    "name": "fNombreT",
+    "type": "text",
+    "label": "Apellidos y nombre / Razón social (obligatorio completar si el titular es una persona física)"
+   },
+   {
+    "name": "fTipoModelo",
+    "type": "radio",
+    "options": [
+     {
+      "value": "O",
+      "label": "De operador intracomunitario",
+      "checked": true
+     },
+     {
+      "value": "H",
+      "label": "De operador intracomunitario histórico (ALTAS/BAJAS)"
+     }
+    ]
+   },
+   {
+    "name": "fAccion",
+    "type": "hidden",
+    "value_len": 1
+   },
+   {
+    "name": "fIslw",
+    "type": "hidden",
+    "value_len": 16
+   }
+  ],
+  "buttons": [
+   "Volver(button)",
+   "Limpiar(button)",
+   "validarSolicitud(submit)"
+  ]
+ },
+ {
+  "code": "G307",
+  "name": "iva",
+  "path": "/wlpl/EMCE-JDIT/ServletIvaInternet",
+  "status": 200,
+  "final_path": "/wlpl/EMCE-JDIT/ServletIvaInternet",
+  "action": "/wlpl/EMCE-JDIT/ServletIvaInternet",
+  "fields": [
+   {
+    "name": "fTipoRepresentacion",
+    "type": "radio",
+    "options": [
+     {
+      "value": "1",
+      "label": "En nombre propio",
+      "checked": true
+     },
+     {
+      "value": "2",
+      "label": "En representación de terceros"
+     }
+    ]
+   },
+   {
+    "name": "fNifT",
+    "type": "text",
+    "label": "NIF/NIE"
+   },
+   {
+    "name": "fNombreT",
+    "type": "text",
+    "label": "Apellidos y nombre / Razón social (obligatorio completar si el titular es una persona física)"
+   },
+   {
+    "name": "fAccion",
+    "type": "hidden",
+    "value_len": 1
+   },
+   {
+    "name": "fIslw",
+    "type": "hidden",
+    "value_len": 16
+   },
+   {
+    "name": "fEjercicio",
+    "type": "select",
+    "label": "* Ejercicio Fiscal",
+    "options": [
+     {
+      "value": "2025",
+      "label": "2025"
+     },
+     {
+      "value": "2024",
+      "label": "2024"
+     },
+     {
+      "value": "2023",
+      "label": "2023"
+     },
+     {
+      "value": "2022",
+      "label": "2022"
+     }
+    ]
+   }
+  ],
+  "buttons": [
+   "Volver(button)",
+   "Limpiar(button)",
+   "validarSolicitud(submit)"
+  ]
+ },
+ {
+  "code": "G318",
+  "name": "autoliquidaciones",
+  "path": "/wlpl/EMCE-JDIT/ServletSolAutPeriodicasInternet",
+  "status": 200,
+  "final_path": "/wlpl/EMCE-JDIT/ServletSolAutPeriodicasInternet",
+  "action": "/wlpl/EMCE-JDIT/ServletSolAutPeriodicasInternet",
+  "fields": [
+   {
+    "name": "fTipoRepresentacion",
+    "type": "radio",
+    "options": [
+     {
+      "value": "1",
+      "label": "En nombre propio",
+      "checked": true
+     },
+     {
+      "value": "2",
+      "label": "En representación de terceros"
+     }
+    ]
+   },
+   {
+    "name": "fNifT",
+    "type": "text",
+    "label": "NIF/NIE"
+   },
+   {
+    "name": "fNombreT",
+    "type": "text",
+    "label": "Apellidos y nombre / Razón social (obligatorio completar si el titular es una persona física)"
+   },
+   {
+    "name": "fAccion",
+    "type": "hidden",
+    "value_len": 1
+   },
+   {
+    "name": "fIslw",
+    "type": "hidden",
+    "value_len": 16
+   },
+   {
+    "name": "fEjercicio",
+    "type": "select",
+    "label": "* Ejercicio Fiscal",
+    "options": [
+     {
+      "value": "2026",
+      "label": "2026"
+     },
+     {
+      "value": "2025",
+      "label": "2025"
+     },
+     {
+      "value": "2024",
+      "label": "2024"
+     },
+     {
+      "value": "2023",
+      "label": "2023"
+     }
+    ]
+   }
+  ],
+  "buttons": [
+   "Volver(button)",
+   "Limpiar(button)",
+   "validarSolicitud(submit)"
+  ]
+ },
+ {
+  "code": "RA16",
+  "name": "ingresos",
+  "path": "/wlpl/EMCE-JDIT/ServletSolAutIngresoInternet",
+  "status": 200,
+  "final_path": "/wlpl/EMCE-JDIT/ServletSolAutIngresoInternet",
+  "action": "/wlpl/EMCE-JDIT/ServletSolAutIngresoInternet",
+  "fields": [
+   {
+    "name": "fTipoRepresentacion",
+    "type": "radio",
+    "options": [
+     {
+      "value": "1",
+      "label": "En nombre propio",
+      "checked": true
+     },
+     {
+      "value": "2",
+      "label": "En representación de terceros"
+     }
+    ]
+   },
+   {
+    "name": "fNifT",
+    "type": "text",
+    "label": "NIF/NIE"
+   },
+   {
+    "name": "fNombreT",
+    "type": "text",
+    "label": "Apellidos y nombre / Razón social (obligatorio completar si el titular es una persona física)"
+   },
+   {
+    "name": "fAccion",
+    "type": "hidden",
+    "value_len": 1
+   },
+   {
+    "name": "fIslw",
+    "type": "hidden",
+    "value_len": 16
+   },
+   {
+    "name": "fEjercicio",
+    "type": "select",
+    "label": "* Ejercicio Fiscal",
+    "options": [
+     {
+      "value": "2026",
+      "label": "2026"
+     },
+     {
+      "value": "2025",
+      "label": "2025"
+     },
+     {
+      "value": "2024",
+      "label": "2024"
+     },
+     {
+      "value": "2023",
+      "label": "2023"
+     }
+    ]
+   }
+  ],
+  "buttons": [
+   "Volver(button)",
+   "Limpiar(button)",
+   "validarSolicitud(submit)"
+  ]
+ },
+ {
+  "code": "G316",
+  "name": "resumen-190",
+  "path": "/wlpl/EMCE-JDIT/ServletSol190Internet",
+  "status": 200,
+  "final_path": "/wlpl/EMCE-JDIT/ServletSol190Internet",
+  "action": "/wlpl/EMCE-JDIT/ServletSol190Internet",
+  "fields": [
+   {
+    "name": "fTipoRepresentacion",
+    "type": "radio",
+    "options": [
+     {
+      "value": "1",
+      "label": "En nombre propio",
+      "checked": true
+     },
+     {
+      "value": "2",
+      "label": "En representación de terceros"
+     }
+    ]
+   },
+   {
+    "name": "fNifT",
+    "type": "text",
+    "label": "NIF/NIE"
+   },
+   {
+    "name": "fNombreT",
+    "type": "text",
+    "label": "Apellidos y nombre / Razón social (obligatorio completar si el titular es una persona física)"
+   },
+   {
+    "name": "fTipoCert",
+    "type": "radio",
+    "options": [
+     {
+      "value": "RI0",
+      "label": "Con relación de perceptores",
+      "checked": true
+     },
+     {
+      "value": "RI1",
+      "label": "Sin relación de perceptores"
+     }
+    ]
+   },
+   {
+    "name": "fAccion",
+    "type": "hidden",
+    "value_len": 1
+   },
+   {
+    "name": "fIslw",
+    "type": "hidden",
+    "value_len": 16
+   },
+   {
+    "name": "fEjercicio",
+    "type": "select",
+    "label": "* Ejercicio Fiscal",
+    "options": [
+     {
+      "value": "2025",
+      "label": "2025"
+     },
+     {
+      "value": "2024",
+      "label": "2024"
+     },
+     {
+      "value": "2023",
+      "label": "2023"
+     },
+     {
+      "value": "2022",
+      "label": "2022"
+     }
+    ]
+   }
+  ],
+  "buttons": [
+   "Volver(button)",
+   "Limpiar(button)",
+   "validarSolicitud(submit)"
+  ]
+ },
+ {
+  "code": "G303",
+  "name": "contratistas",
+  "path": "/wlpl/EMCE-JDIT/ContratistasInternetServlet",
+  "status": 200,
+  "final_path": "/wlpl/EMCE-JDIT/ContratistasInternetServlet",
+  "action": "/wlpl/EMCE-JDIT/ContratistasInternetServlet",
+  "fields": [
+   {
+    "name": "fTipoRepresentacion",
+    "type": "radio",
+    "options": [
+     {
+      "value": "1",
+      "label": "En nombre propio",
+      "checked": true
+     },
+     {
+      "value": "2",
+      "label": "En representación de terceros"
+     }
+    ]
+   },
+   {
+    "name": "fNifT",
+    "type": "text",
+    "label": "NIF/NIE"
+   },
+   {
+    "name": "fNombreT",
+    "type": "text",
+    "label": "Apellidos y nombre / Razón social (obligatorio completar si el titular es una persona física)"
+   },
+   {
+    "name": "fNifContratista",
+    "type": "text",
+    "label": "* NIF/NIE"
+   },
+   {
+    "name": "fNombreContratista",
+    "type": "text",
+    "label": "Apellidos y nombre / Razón social (obligatorio completar si el titular es una persona física)"
+   },
+   {
+    "name": "fMomentoDeterminacionEcot",
+    "type": "radio",
+    "options": [
+     {
+      "value": "1",
+      "label": "En la fecha actual",
+      "checked": true
+     },
+     {
+      "value": "0",
+      "label": "En una fecha pasada"
+     }
+    ]
+   },
+   {
+    "name": "fFechaPasada",
+    "type": "text",
+    "label": "Fecha pasada"
+   },
+   {
+    "name": "fAccion",
+    "type": "hidden",
+    "value_len": 1
+   },
+   {
+    "name": "fIslw",
+    "type": "hidden",
+    "value_len": 16
+   }
+  ],
+  "buttons": [
+   "Volver(button)",
+   "Limpiar(button)",
+   "validarSolicitud(submit)"
+  ]
+ },
+ {
+  "code": "G325",
+  "name": "arrendadores",
+  "path": "/wlpl/EMCE-JDIT/ServletAaeeArrInternet",
+  "status": 200,
+  "final_path": "/wlpl/EMCE-JDIT/ServletAaeeArrInternet",
+  "action": "/wlpl/EMCE-JDIT/ServletAaeeArrInternet",
+  "fields": [
+   {
+    "name": "fTipoRepresentacion",
+    "type": "radio",
+    "options": [
+     {
+      "value": "1",
+      "label": "En nombre propio",
+      "checked": true
+     },
+     {
+      "value": "2",
+      "label": "En representación de terceros"
+     }
+    ]
+   },
+   {
+    "name": "fNifT",
+    "type": "text",
+    "label": "NIF/NIE"
+   },
+   {
+    "name": "fNombreT",
+    "type": "text",
+    "label": "Apellidos y nombre / Razón social (obligatorio completar si el titular es una persona física)"
+   },
+   {
+    "name": "fAccion",
+    "type": "hidden",
+    "value_len": 1
+   },
+   {
+    "name": "fIslw",
+    "type": "hidden",
+    "value_len": 16
+   }
+  ],
+  "buttons": [
+   "Volver(button)",
+   "Limpiar(button)",
+   "validarSolicitud(submit)"
+  ]
+ }
+]

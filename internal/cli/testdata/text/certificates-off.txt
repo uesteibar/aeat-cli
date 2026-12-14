@@ -1,0 +1,4 @@
+$ aeat certificates request corriente --out OUT
+✗ La petición de certificados está desactivada en este broker.
+→ sudo aeat config set certificates.request on
+[exit 3]

@@ -1,0 +1,1 @@
+{"v":1,"ok":false,"error":{"code":"invalid_argument","message":"aeat config set knows these keys: notifications.comparecer, certificates.request, trace, identity.census_name, nif_check, nif_check.per_hour and nif_check.per_day. Not \"nope\"."}}

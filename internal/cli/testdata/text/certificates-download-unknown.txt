@@ -1,0 +1,3 @@
+$ aeat certificates download 20269999999 --out OUT
+✗ Este broker no ha hecho ninguna petición de certificado 20269999999 que coincida.
+[exit 4]

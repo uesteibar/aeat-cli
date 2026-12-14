@@ -1,0 +1,10 @@
+$ aeat notifications show 0000000000001
+Requerimiento de prueba
+notificación · pendiente · 0000000000001
+
+Puesta a disposición  29 nov 2026 09:00
+Último día            9 dic 2026 · 8 días
+Titular               •••••001R
+Rol                   titular
+
+Si no se abre hasta ese día, se da por rechazada (Ley 39/2015, art. 43.2).

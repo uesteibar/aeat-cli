@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Official example "Respuesta de ejemplo, Con versión", section 6.3.1.
+     Changes: the XXXXXXXXX placeholders are fictitious values; the second
+     entry is a successor (S) to cover both kinds. -->
+<env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/"
+xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xmlns:rau="https://www2.agenciatributaria.gob.es/static_files/common/dep/aduanas/es/aeat/gnno/jdit/ws/RespuestaAutorizados.xsd">
+        <env:Header/>
+        <env:Body>
+                <rau:RespuestaAutorizados>
+                        <rau:Version>1.1</rau:Version>
+                        <rau:Autorizados>
+                                <rau:Autorizado>
+                                        <rau:NifAutorizado>B0000000J</rau:NifAutorizado>
+                                        <rau:NombreAutorizado>EMPRESA DE PRUEBA SL</rau:NombreAutorizado>
+                                        <rau:TipoRepresentacion>A</rau:TipoRepresentacion>
+                                </rau:Autorizado>
+                                <rau:Autorizado>
+                                        <rau:NifAutorizado>00000002W</rau:NifAutorizado>
+                                        <rau:NombreAutorizado>PRUEBA TITULAR DOS</rau:NombreAutorizado>
+                                        <rau:TipoRepresentacion>S</rau:TipoRepresentacion>
+                                </rau:Autorizado>
+                        </rau:Autorizados>
+                        <rau:CodRespuesta>00</rau:CodRespuesta>
+                        <rau:MsgRespuesta>Respuesta correcta</rau:MsgRespuesta>
+                </rau:RespuestaAutorizados>
+        </env:Body>
+</env:Envelope>

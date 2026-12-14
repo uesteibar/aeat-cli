@@ -1,0 +1,18 @@
+# The TPM of the test machine. Its state lives in a Docker volume on
+# /var/lib/swtpm, so a container restart (a simulated reboot) keeps it.
+[Unit]
+Description=Software TPM 2.0 for the aeat system scenarios
+Before=aeat-broker.service
+
+[Service]
+Type=simple
+RuntimeDirectory=swtpm
+ExecStartPre=/usr/bin/mkdir -p /var/lib/swtpm
+ExecStart=/usr/bin/swtpm socket --tpm2 --tpmstate dir=/var/lib/swtpm --server type=unixio,path=/run/swtpm/sock --ctrl type=unixio,path=/run/swtpm/sock.ctrl --flags startup-clear
+# The socket stands in for /dev/tpmrm0, which the udev rules of tpm2-tss
+# give to the group tss with mode 0660: the broker opens it through that
+# group, as on a real machine.
+ExecStartPost=/usr/bin/sh -c 'until [ -S /run/swtpm/sock ]; do sleep 0.1; done; chgrp tss /run/swtpm/sock; chmod 0660 /run/swtpm/sock'
+
+[Install]
+WantedBy=multi-user.target

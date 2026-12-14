@@ -1,0 +1,2 @@
+$ aeat notifications list --from 2026-01-01 --to 2026-02-01
+Sin notificaciones · 1 ene – 1 feb 2026

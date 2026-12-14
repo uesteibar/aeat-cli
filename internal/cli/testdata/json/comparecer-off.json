@@ -1,0 +1,1 @@
+{"v":1,"ok":false,"error":{"code":"comparecer_off","message":"comparecer está desactivado en este broker.\ncomparecer abre una notificación; desde ese momento cuenta como notificada y empiezan a correr sus plazos.\nSolo el administrador del broker puede activarlo: sudo aeat config set notifications.comparecer on","id":"0000000000001"}}

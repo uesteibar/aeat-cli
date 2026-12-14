@@ -1,0 +1,3 @@
+$ aeat declarations receipt 3032026000024 --out OUT
+✓ Justificante 3032026000024 · modelo 303 · 2026 2T
+  OUT/2026-2T-303-3032026000024.pdf

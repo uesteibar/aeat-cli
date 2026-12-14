@@ -1,0 +1,3 @@
+$ aeat notifications show 9999999999999
+✗ No hay ningún elemento 9999999999999 en los últimos 90 días.
+[exit 4]

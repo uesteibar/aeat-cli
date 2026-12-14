@@ -1,0 +1,25 @@
+# Certificates and keys must never be committed.
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
+*.cer
+*.der
+*.jks
+
+# Downloaded notifications and local data.
+*.pdf
+/downloads/
+/data/
+
+# Local environment.
+.env
+.env.*
+
+# Development, verification and build output.
+/.dev/
+/.verify/
+/dist/
+/aeat
+/aeat-fake

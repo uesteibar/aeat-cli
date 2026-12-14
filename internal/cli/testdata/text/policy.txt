@@ -1,0 +1,10 @@
+$ aeat policy
+Comparecer           no
+Descargas            solo comunicaciones y notificaciones ya abiertas
+Peticiones           1000 por minuto y caller
+Comprobación de NIF  sí · 20 por hora y 100 por día para todo el broker
+Certificados         no
+Verbos               notifications.list, notifications.show,
+                     notifications.download, declarations.list,
+                     declarations.receipt, nif.check, certificates.download,
+                     status, policy

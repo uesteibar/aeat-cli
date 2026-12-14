@@ -1,0 +1,9 @@
+$ aeat notifications list --lang en
+5 items · 2 Sep – 1 Dec 2026
+
+id             type           state     last day         subject
+0000000000005  communication  pending   -                Comunicacion anulada de…
+0000000000003  notification   opened    -                Resolucion de prueba
+0000000000002  notification   rejected  26 Nov · passed  Liquidacion provisional…
+0000000000004  communication  pending   -                Comunicacion informativa…
+0000000000001  notification   pending   9 Dec · 8 days   Requerimiento de prueba

@@ -1,0 +1,3 @@
+$ aeat nif check 00000003A ALGUIEN
+✗ No identificado · •••••003A
+  Este NIF y este nombre no van juntos en el censo.

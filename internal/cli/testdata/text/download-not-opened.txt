@@ -1,0 +1,4 @@
+$ aeat notifications download 0000000000001 --out OUT
+✗ Esta notificación todavía no está abierta, y comparecer está desactivado en este broker.
+→ sudo aeat config set notifications.comparecer on
+[exit 3]

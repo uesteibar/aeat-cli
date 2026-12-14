@@ -1,0 +1,9 @@
+$ aeat notifications list
+5 elementos · 2 sep – 1 dic 2026
+
+id             tipo          estado     último día        asunto
+0000000000005  comunicación  pendiente  -                 Comunicacion anulada de…
+0000000000003  notificación  abierta    -                 Resolucion de prueba
+0000000000002  notificación  rechazada  26 nov · vencido  Liquidacion provisional…
+0000000000004  comunicación  pendiente  -                 Comunicacion informativ…
+0000000000001  notificación  pendiente  9 dic · 8 días    Requerimiento de prueba

@@ -1,0 +1,32 @@
+$ aeat certificates types
+13 tipos de certificado
+
+corriente          estar al corriente de las obligaciones tributarias
+                   [--purpose generico|sector-publico|subvenciones|transporte|
+                   extranjeria]
+irpf               declaración del IRPF de un ejercicio
+                   --year YEAR
+residencia         residencia fiscal en España, para un convenio
+                   [--model general|directive] --country COUNTRY [--eu-country
+                   EU_COUNTRY]
+censal             situación censal (identificación, domicilio, actividades)
+                   [--model general|reseller]
+iae                impuesto sobre actividades económicas (IAE) de un ejercicio
+                   --year YEAR
+sujeto-pasivo-iva  sujeto pasivo de IVA en un epígrafe de actividad
+                   --epigrafe EPIGRAFE --section empresarial|profesional|
+                   artistica|no-economica
+roi                alta en el registro de operadores intracomunitarios (ROI)
+                   [--history]
+iva                declaraciones de IVA de un ejercicio
+                   --year YEAR
+autoliquidaciones  autoliquidaciones periódicas de un ejercicio
+                   --year YEAR
+ingresos           pagos hechos en un ejercicio
+                   --year YEAR
+resumen-190        resumen anual de retenciones (modelo 190) de un ejercicio
+                   [--no-recipients] --year YEAR
+contratistas       contratistas y subcontratistas (art. 43.1.f LGT)
+                   --contractor-nif CONTRACTOR_NIF [--contractor-name
+                   CONTRACTOR_NAME]
+arrendadores       exoneración de retenciones para arrendadores

@@ -1,0 +1,110 @@
+# aeat on macOS, on a GitHub macOS runner: the only Mac that this project
+# tests on. The runner has passwordless sudo, so the system scenarios run
+# on the runner itself (test/system, host mode): setup with the
+# LaunchDaemon and the Keychain, update, a broken chain of trust,
+# approval by a person, uninstall. Nothing here needs a secret.
+#
+# It runs on a push that touches code of macOS, the keychain, setup, the
+# system scenarios, install.sh or a workflow, on a tag, and by hand
+# (just macos-ci).
+#
+# Every action is pinned to a full commit, and the runner to an image
+# version. The version after each # is the tag that the commit had.
+name: macos
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+    paths:
+      - "**/*darwin*"
+      - "internal/keychain/**"
+      - "internal/setup/**"
+      - "internal/broker/**"
+      - "test/system/**"
+      - "install.sh"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      # The tests of aeat, broker, setup and tpmkey run the TPM simulator
+      # of go-tpm-tools, which cgo builds against libcrypto: the OpenSSL 3
+      # of Homebrew on the runner. aeat itself does not link it. The p12
+      # tests drive OpenSSL 3 (-legacy), so it comes before /usr/bin/openssl,
+      # which is LibreSSL. The broker tests stand callers on 127.0.0.2 to .4:
+      # macOS gives lo0 only 127.0.0.1 unless told.
+      - name: Runner
+        run: |
+          set -euo pipefail
+          sw_vers
+          uname -m
+          go version
+          csrutil status || true
+          ssl=$(brew --prefix openssl@3)
+          echo "CGO_CFLAGS=-I$ssl/include" >>"$GITHUB_ENV"
+          echo "CGO_LDFLAGS=-L$ssl/lib" >>"$GITHUB_ENV"
+          echo "$ssl/bin" >>"$GITHUB_PATH"
+          for a in 2 3 4; do sudo ifconfig lo0 alias "127.0.0.$a" up; done
+      # install.sh downloads binaries with curl: check that curl sets no
+      # quarantine attribute on macOS.
+      - name: Quarantine after curl
+        run: |
+          set -euo pipefail
+          d=$(mktemp -d)
+          curl -fsSL --proto '=https' --tlsv1.2 -o "$d/probe" https://github.com/robots.txt
+          if xattr -p com.apple.quarantine "$d/probe" 2>/dev/null; then
+            echo "result: curl set a quarantine attribute"
+          else
+            echo "result: no quarantine attribute after curl"
+          fi
+          rm -rf "$d"
+      - name: Vet and tests, with cgo
+        env:
+          CGO_ENABLED: "1"
+        run: |
+          set -euo pipefail
+          go vet ./...
+          go test -count=1 ./...
+      - name: The release build of the two darwin binaries
+        run: scripts/build-darwin.sh "v0.0.0-ci.$GITHUB_RUN_NUMBER" "$RUNNER_TEMP/release"
+      # Homebrew gives /usr/local/bin and /usr/local/lib to the runner user;
+      # setup and update refuse folders that another user can write.
+      - name: /usr/local/bin and /usr/local/lib belong to root
+        run: sudo mkdir -p /usr/local/bin /usr/local/lib && sudo chown root:wheel /usr/local/bin /usr/local/lib && sudo chmod go-w /usr/local/bin /usr/local/lib
+      - name: System scenarios on this Mac
+        env:
+          CGO_ENABLED: "1"
+        run: go run ./test/system
+      - name: Transcripts
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: macos-system
+          path: .verify/system
+          if-no-files-found: warn
+          retention-days: 14

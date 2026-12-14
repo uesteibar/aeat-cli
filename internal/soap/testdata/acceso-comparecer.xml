@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Official example "Respuesta de ejemplo, Con versión", section 5.3.1.
+     Changes: the XXXXXXXXX placeholders are fictitious values, and the
+     base64 documents are small test PDFs (the document's base64 is cut and
+     does not decode). The line breaks and padding inside fields are kept. -->
+<env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/"
+xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xmlns:ra="https://www2.agenciatributaria.gob.es/static_files/common/dep/aduanas/es/aeat/gnno/jdit/ws/RespuestaAcceso.xsd">
+        <env:Header/>
+        <env:Body>
+                <ra:RespuestaAcceso>
+                        <ra:Version>1.1</ra:Version>
+                        <ra:NumeroCertificado>2219114600010</ra:NumeroCertificado>
+                        <ra:Envio>
+                                <ra:MetadatosPrivados>
+        <ra:NifTitularProcedimiento>00000001R</ra:NifTitularProcedimiento>
+        <ra:NombreTitularProcedimiento>PRUEBA TITULAR UNO</ra:NombreTitularProcedimiento>
+                                        <ra:NifTitular>00000001R</ra:NifTitular>
+                                        <ra:NombreTitular>PRUEBA TITULAR UNO</ra:NombreTitular>
+                                        <ra:NifDestinatario>00000001R</ra:NifDestinatario>
+                                        <ra:NombreDestinatario>PRUEBA TITULAR UNO</ra:NombreDestinatario>
+                                        <ra:FechaEmision>2022-11-16T00:00:00</ra:FechaEmision>
+                                        <ra:FechaAcceso>2023-01-04T10:56:23</ra:FechaAcceso>
+                                        <ra:CodOficinaRemitente>D28600</ra:CodOficinaRemitente>
+                                        <ra:NombreOficinaRemitente>DEPENDENCIA REGIONAL DE ADUANAS E
+II.EE. DE MADRID</ra:NombreOficinaRemitente>
+        <ra:DireccionOficinaRemitente>CALLE DE PRUEBA 1</ra:DireccionOficinaRemitente>
+                                        <ra:ClaveAplicacion>QZA28012022000105001
+</ra:ClaveAplicacion>
+                                        <ra:Concepto>QZA28012022000105RES001
+</ra:Concepto>
+                                        <ra:CodProcedimiento>DQ11</ra:CodProcedimiento>
+                                        <ra:DescripcionProcedimiento>Procedimiento de comprobación
+limitada respecto a declaraciones aduaneras</ra:DescripcionProcedimiento>
+                                        <ra:Ejercicio>0</ra:Ejercicio>
+                                        <ra:Modelo>   </ra:Modelo>
+                                        <ra:Periodo> </ra:Periodo>
+                                        <ra:Importe>12345</ra:Importe>
+                                        <ra:CSVDocumentoPDF>CSVPRUEBA0000001</ra:CSVDocumentoPDF>
+                                        <ra:CSVCertificacionPDF>CSVPRUEBA0000002</ra:CSVCertificacionPDF>
+                                </ra:MetadatosPrivados>
+        <ra:DocumentoPDF>JVBERi0xLjQKJSBET0NVTUVOVE8g
+REUgUFJVRUJBCiUlRU9GCg==</ra:DocumentoPDF>
+        <ra:CertificacionPDF>JVBERi0xLjQKJSBDRVJUSUZJQ0FDSU9OIERFIFBSVUVCQQolJUVPRgo=</ra:CertificacionPDF>
+                        </ra:Envio>
+                        <ra:CodRespuesta>00</ra:CodRespuesta>
+                        <ra:MsgRespuesta>Respuesta correcta</ra:MsgRespuesta>
+                </ra:RespuestaAcceso>
+        </env:Body>
+</env:Envelope>

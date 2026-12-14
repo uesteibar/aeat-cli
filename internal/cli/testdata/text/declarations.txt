@@ -1,0 +1,9 @@
+$ aeat declarations list --year 2025
+3 declaraciones · 2025
+
+modelo  periodo  presentada    justificante   sustituye a
+111     4T       20 ene 10:00  5002025000014  -
+100     0A       10 may 18:20  1002025000011  -
+100     0A       2 jun 11:05   1002025000022  1002025000011
+
+→ aeat declarations receipt 1002025000022

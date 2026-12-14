@@ -1,0 +1,4 @@
+$ aeat nif check 00000002W Prueba Prueba María
+✓ Identificado · •••••002W
+  En el censo  PRUEBA PRUEBA MARIA
+  La AEAT compara el nombre de forma aproximada.

@@ -1,0 +1,1 @@
+{"v":1,"ok":false,"error":{"code":"not_opened","message":"Esta notificación todavía no está abierta.\nPara abrirla hace falta comparecer, y comparecer está desactivado en este broker.\nSolo el administrador del broker puede activarlo: sudo aeat config set notifications.comparecer on","id":"0000000000001","comparecer":"off"}}

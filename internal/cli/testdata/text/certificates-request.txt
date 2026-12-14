@@ -1,0 +1,5 @@
+$ aeat certificates request irpf --year 2025 --out OUT
+✓ Certificado irpf · G306
+  Referencia  20267000001
+  Órgano      DELEGACION DE PRUEBA DE LA AEAT
+  OUT/irpf-20261201-20267000001.pdf

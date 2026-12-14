@@ -1,0 +1,44 @@
+
+  ▄▀▀▄ █▀▀▀ ▄▀▀▄ ▀██▀     ▄▀▀▀ █    ██
+  █▄▄█ █▀▀  █▄▄█  ██  ▀▀▀ █    █    ██
+  ▀  ▀ ▀▀▀▀ ▀  ▀  ▀▀       ▀▀▀ ▀▀▀▀ ▀▀
+  Hacienda somos todos. Hasta los agentes.
+
+✓ Language  English
+✓ This machine
+  systemd 257 · TPM2 · encrypted disk · certificate in
+  memory
+
+aeat keeps your certificate in a broker. Whoever uses
+aeat-cli asks it for actions and never sees the key.
+
+✓ Authorization  permanent
+✓ Use  on this machine
+✓ Can use aeat  agent
+✓ Comparecer  no
+✓ Certificates  no
+✓ Certificate  APELLIDO APELLIDO NOMBRE
+  •••••999R · expires 30 Oct 2028
+✓ Key kept in the TPM; it cannot be exported
+✓ Broker running
+✓ Test with the AEAT
+  2 pending notifications; the first is due 17 Dec
+✓ .p12 deleted
+
+Done. Now, as agent:
+  aeat notifications list --pending
+
+Give this to your agent:
+
+With `aeat` you can deal with the AEAT for me: notifications, tax returns, NIF checks. Read `aeat agent-guide` first.
+`aeat notifications comparecer` opens a notification, a legal act: do it only when I ask you.
+You will never have my digital certificate. Do not ask for it or look for it.
+
+Comparecer: no
+→ sudo aeat config set notifications.comparecer on
+
+Certificates: no
+→ sudo aeat config set certificates.request on
+
+! Your open session does not have the group aeat yet: log
+  out and back in.

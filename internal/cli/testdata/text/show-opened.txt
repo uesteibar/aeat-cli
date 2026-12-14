@@ -1,0 +1,9 @@
+$ aeat notifications show 0000000000003
+Resolucion de prueba
+notificación · abierta · 0000000000003
+
+Puesta a disposición  22 oct 2026 09:00
+Titular               •••••001R
+Rol                   titular
+
+→ aeat notifications download 0000000000003

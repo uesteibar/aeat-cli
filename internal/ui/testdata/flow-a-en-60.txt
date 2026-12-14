@@ -1,0 +1,84 @@
+
+  ▄▀▀▄ █▀▀▀ ▄▀▀▄ ▀██▀     ▄▀▀▀ █    ██
+  █▄▄█ █▀▀  █▄▄█  ██  ▀▀▀ █    █    ██
+  ▀  ▀ ▀▀▀▀ ▀  ▀  ▀▀       ▀▀▀ ▀▀▀▀ ▀▀
+  Hacienda somos todos. Hasta los agentes.
+
+› Language / Idioma
+    Español
+  ▸ English
+✓ Language  English
+✓ This machine
+  systemd 257 · TPM2 · encrypted disk · certificate in
+  memory
+
+aeat keeps your certificate in a broker. Whoever uses
+aeat-cli asks it for actions and never sees the key.
+
+1/6  How is the use of the certificate authorized?
+  ↑↓ choose · enter
+  ▸ Permanent authorization
+      for programs and automatic tasks
+    Password on each use
+      for manual use; a program cannot use it alone
+✓ Authorization  permanent
+
+2/6  Where do you want to use aeat-cli?    ↑↓ choose · enter
+  ▸ On this machine
+    On another machine
+      this one only keeps the certificate; not even root
+      there can take the key
+✓ Use  on this machine
+
+3/6  Who can use aeat?              ↑↓ · space marks · enter
+  ▸ ○ agent   1001
+    ○ dev     1000  ! can become root (group docker)
+    ○ backup  1002
+    ○ All users
+✓ Can use aeat  agent
+
+4/6  Allow comparecer?                     ↑↓ choose · enter
+  Opening a notification counts as notified and starts the
+  deadline. It cannot be undone.
+  ▸ No
+    Yes
+✓ Comparecer  no
+
+5/6  Allow requesting AEAT certificates in your name?
+  ↑↓ choose · enter
+  Free and with no tax effect. Whoever uses aeat-cli will
+  see your tax situation.
+  ▸ No
+    Yes
+✓ Certificates  no
+
+6/6  Your certificate
+  ! When it finishes, aeat deletes
+    /dev/shm/mi-certificado.p12. Keep a copy outside this
+    machine.
+  Password of mi-certificado.p12: 
+✓ Certificate  APELLIDO APELLIDO NOMBRE
+  •••••999R · expires 30 Oct 2028
+✓ Key kept in the TPM; it cannot be exported
+✓ Broker running
+✓ Test with the AEAT
+  2 pending notifications; the first is due 17 Dec
+✓ .p12 deleted
+
+Done. Now, as agent:
+  aeat notifications list --pending
+
+Give this to your agent:
+
+With `aeat` you can deal with the AEAT for me: notifications, tax returns, NIF checks. Read `aeat agent-guide` first.
+`aeat notifications comparecer` opens a notification, a legal act: do it only when I ask you.
+You will never have my digital certificate. Do not ask for it or look for it.
+
+Comparecer: no
+→ sudo aeat config set notifications.comparecer on
+
+Certificates: no
+→ sudo aeat config set certificates.request on
+
+! Your open session does not have the group aeat yet: log
+  out and back in.

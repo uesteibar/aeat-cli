@@ -1,0 +1,32 @@
+{
+  "now": "2026-12-01T10:00:00+01:00",
+  "page_size": 1000,
+  "census": [
+    {"nif": "00000001R", "name": "APELLIDO APELLIDO NOMBRE"},
+    {"nif": "00000002W", "name": "PRUEBA PRUEBA MARIA"},
+    {"nif": "B0000000J", "name": "EMPRESA FICTICIA SL"},
+    {"nif": "B00000000", "name": "SOCIEDAD FICTICIA SL"}
+  ],
+  "authorizations": [
+    {"holder": "00000001R", "nif": "B0000000J", "type": "A"}
+  ],
+  "items": [
+    {"id": "0000000000001", "type": "N", "nif": "00000001R", "subject": "Requerimiento de prueba", "made_available": "2026-11-29T09:00:00+01:00", "state": "P"},
+    {"id": "0000000000002", "type": "N", "nif": "00000001R", "subject": "Liquidacion provisional de prueba", "made_available": "2026-11-16T09:00:00+01:00", "state": "P"},
+    {"id": "0000000000003", "type": "N", "nif": "00000001R", "subject": "Resolucion de prueba", "made_available": "2026-10-22T09:00:00+02:00", "state": "A", "accessed_at": "2026-10-23T12:30:00+02:00"},
+    {"id": "0000000000004", "type": "C", "nif": "00000001R", "subject": "Comunicacion informativa de prueba", "made_available": "2026-11-26T09:00:00+01:00", "state": "P"},
+    {"id": "0000000000005", "type": "C", "nif": "00000001R", "subject": "Comunicacion anulada de prueba", "made_available": "2026-10-12T09:00:00+02:00", "state": "P", "annulled": true},
+    {"id": "0000000000006", "type": "N", "nif": "00000002W", "subject": "Requerimiento de prueba", "made_available": "2026-11-28T09:00:00+01:00", "state": "P"},
+    {"id": "0000000000007", "type": "C", "nif": "00000002W", "subject": "Comunicacion de prueba", "made_available": "2026-10-01T09:00:00+02:00", "state": "A", "accessed_at": "2026-10-02T10:00:00+02:00"},
+    {"id": "0000000000008", "type": "N", "nif": "B0000000J", "subject": "Requerimiento a la empresa de prueba", "made_available": "2026-11-30T09:00:00+01:00", "state": "P"}
+  ],
+  "filings": [
+    {"nif": "00000001R", "model": "100", "year": "2025", "period": "0A", "csv": "FAKECSV100A00001", "file": "FAKE-EXP-100-0001", "receipt": "1002025000011", "filed_at": "2026-05-10T18:20:00+02:00"},
+    {"nif": "00000001R", "model": "100", "year": "2025", "period": "0A", "csv": "FAKECSV100A00002", "file": "FAKE-EXP-100-0002", "receipt": "1002025000022", "previous_receipt": "1002025000011", "filed_at": "2026-06-02T11:05:00+02:00"},
+    {"nif": "00000001R", "model": "303", "year": "2026", "period": "1T", "csv": "FAKECSV3031T0001", "file": "FAKE-EXP-303-0001", "receipt": "3032026000013", "filed_at": "2026-04-15T10:00:00+02:00"},
+    {"nif": "00000001R", "model": "303", "year": "2026", "period": "2T", "csv": "FAKECSV3032T0001", "file": "FAKE-EXP-303-0002", "receipt": "3032026000024", "filed_at": "2026-07-14T10:00:00+02:00"},
+    {"nif": "00000001R", "model": "303", "year": "2026", "period": "3T", "csv": "FAKECSV3033T0001", "file": "FAKE-EXP-303-0003", "receipt": "3032026000035", "filed_at": "2026-10-16T10:00:00+02:00"},
+    {"nif": "00000001R", "model": "036", "year": "2026", "period": "0A", "csv": "FAKECSV0360A0001", "file": "FAKE-EXP-036-0001", "receipt": "0362026000017", "filed_at": "2026-02-03T09:30:00+01:00"},
+    {"nif": "00000001R", "model": "111", "year": "2025", "period": "4T", "csv": "FAKECSV1114T0001", "file": "FAKE-EXP-111-0001", "receipt": "5002025000014", "filed_at": "2026-01-20T10:00:00+01:00"}
+  ]
+}

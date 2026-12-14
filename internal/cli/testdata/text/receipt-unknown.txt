@@ -1,0 +1,3 @@
+$ aeat declarations receipt 9999999999999 --year 2026 --out OUT
+✗ El justificante 9999999999999 no está entre las declaraciones del titular.
+[exit 4]

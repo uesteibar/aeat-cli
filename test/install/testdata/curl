@@ -1,0 +1,55 @@
+#!/bin/sh
+# A stand-in for curl in the tests of install.sh. It serves the releases in
+# $FAKE_CURL_RELEASES/<tag>/<asset> and the newest tag from
+# $FAKE_CURL_RELEASES/latest. It appends each call to $FAKE_CURL_LOG.
+set -eu
+printf '%s\n' "$*" >>"$FAKE_CURL_LOG"
+out=
+url=
+while [ $# -gt 0 ]; do
+	case $1 in
+	-fsSL | --tlsv1.2) shift ;;
+	--proto | -H) shift 2 ;;
+	-o)
+		out=$2
+		shift 2
+		;;
+	-*)
+		echo "fake curl: unknown flag $1" >&2
+		exit 2
+		;;
+	*)
+		url=$1
+		shift
+		;;
+	esac
+done
+case $url in
+"https://api.github.com/repos/uesteibar/aeat-cli/releases?per_page=1")
+	if [ ! -f "$FAKE_CURL_RELEASES/latest" ]; then
+		printf '[]\n'
+		exit 0
+	fi
+	tag=$(cat "$FAKE_CURL_RELEASES/latest")
+	printf '[{"tag_name":"%s"}]\n' "$tag"
+	;;
+"https://github.com/uesteibar/aeat-cli/releases/download/"*)
+	rest=${url#https://github.com/uesteibar/aeat-cli/releases/download/}
+	tag=${rest%%/*}
+	asset=${rest#*/}
+	file="$FAKE_CURL_RELEASES/$tag/$asset"
+	if [ ! -f "$file" ]; then
+		echo "curl: (22) The requested URL returned error: 404" >&2
+		exit 22
+	fi
+	if [ -n "$out" ]; then
+		cp "$file" "$out"
+	else
+		cat "$file"
+	fi
+	;;
+*)
+	echo "fake curl: unexpected url: $url" >&2
+	exit 2
+	;;
+esac

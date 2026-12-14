@@ -1,0 +1,243 @@
+# A pushed tag v* makes a release of aeat: two Linux and two macOS
+# binaries and SHA256SUMS, with the names that install.sh and aeat update
+# download (aeat_<os>_<arch>). The notes of the release are the message of
+# the annotated tag; a tag without one publishes nothing. A line
+# "Security: yes" makes aeat tell of it after every command
+# (docs/releasing.md).
+#
+# Four jobs. "check" runs the tests and the vulnerability gate; its token
+# can only read. "linux" and "macos" build the binaries with a token that
+# can only read, record each binary's SHA-256 as a job output, and pass
+# them on as artifacts of this run: macOS needs cgo for the Keychain, so
+# its binaries are built on a Mac. "release" has the token that can write
+# a release and sign an attestation, so it downloads the two artifacts by
+# exact name, checks each binary against its build-job digest, writes
+# SHA256SUMS, attests the binaries and publishes the release.
+#
+# The attestation says that this workflow built the binary from the tag.
+# install.sh asks for exactly that (gh attestation verify with
+# --signer-workflow and --source-ref), so the name of this file and the
+# trigger are part of the contract with install.sh.
+#
+# Every action is pinned to a full commit, and every runner to an image
+# version. The version after each # is the tag that the commit had.
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  TAG: ${{ github.ref_name }}
+  OUT: dist/release
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+        with:
+          just-version: "1.59.0"
+      # The recipes run Go through mise on a developer machine. Here Go
+      # comes from setup-go, so the two variables of the justfile change.
+      - name: Format, vet, tests, shellcheck
+        run: just go=go gofmt=gofmt check
+      - name: No known vulnerability in the code that aeat calls
+        run: just go=go vuln
+
+  linux:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      sha256_amd64: ${{ steps.build.outputs.sha256_amd64 }}
+      sha256_arm64: ${{ steps.build.outputs.sha256_arm64 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # No cache: a cache that another run wrote must not reach this build.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      # The same build as the recipe "release" of the justfile: keep the
+      # two in step.
+      - name: Build
+        id: build
+        run: |
+          set -euo pipefail
+          case "$TAG" in
+            '' | -* | *[!A-Za-z0-9._+-]*)
+              echo "release: not a valid tag: $TAG"
+              exit 1
+              ;;
+          esac
+          mkdir -p "$OUT"
+          for arch in amd64 arm64; do
+            CGO_ENABLED=0 GOOS=linux GOARCH="$arch" go build -trimpath \
+              -ldflags "-s -w -X main.version=$TAG" -o "$OUT/aeat_linux_$arch" ./cmd/aeat
+            sum=$(sha256sum "$OUT/aeat_linux_$arch" | awk '{print $1}')
+            echo "sha256_${arch}=${sum}" >>"$GITHUB_OUTPUT"
+          done
+          "$OUT/aeat_linux_amd64" --version
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: aeat-linux
+          path: dist/release/aeat_linux_*
+          if-no-files-found: error
+          retention-days: 1
+
+  # The keychain code of macOS is cgo, so a Mac builds both macOS
+  # binaries: arm64 natively, amd64 with the -arch flags that Go gives
+  # clang. The linker signs an arm64 binary ad hoc by itself; the amd64
+  # one is signed ad hoc the same way here, so that the access list of the
+  # keychain knows both by their code hash. No Developer ID, no
+  # notarization: install.sh downloads with curl, which sets no
+  # quarantine.
+  macos:
+    needs: check
+    runs-on: macos-15
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      sha256_amd64: ${{ steps.build.outputs.sha256_amd64 }}
+      sha256_arm64: ${{ steps.build.outputs.sha256_arm64 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Build
+        id: build
+        run: |
+          set -euo pipefail
+          scripts/build-darwin.sh "$TAG" "$OUT"
+          for arch in amd64 arm64; do
+            sum=$(shasum -a 256 "$OUT/aeat_darwin_$arch" | awk '{print $1}')
+            echo "sha256_${arch}=${sum}" >>"$GITHUB_OUTPUT"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: aeat-darwin
+          path: dist/release/aeat_darwin_*
+          if-no-files-found: error
+          retention-days: 1
+
+  release:
+    needs: [linux, macos]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write # create the release
+      id-token: write # the identity of this run, for the attestation
+      attestations: write # store the attestation
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: aeat-linux
+          path: dist/release
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: aeat-darwin
+          path: dist/release
+      - name: Verify build digests and write SHA256SUMS
+        env:
+          SHA_LINUX_AMD64: ${{ needs.linux.outputs.sha256_amd64 }}
+          SHA_LINUX_ARM64: ${{ needs.linux.outputs.sha256_arm64 }}
+          SHA_DARWIN_AMD64: ${{ needs.macos.outputs.sha256_amd64 }}
+          SHA_DARWIN_ARM64: ${{ needs.macos.outputs.sha256_arm64 }}
+        run: |
+          set -euo pipefail
+          for sum in "$SHA_LINUX_AMD64" "$SHA_LINUX_ARM64" "$SHA_DARWIN_AMD64" "$SHA_DARWIN_ARM64"; do
+            if [[ ! "$sum" =~ ^[0-9a-f]{64}$ ]]; then
+              echo "invalid build digest: '$sum'" >&2
+              exit 1
+            fi
+          done
+          chmod 0755 "$OUT"/aeat_linux_amd64 "$OUT"/aeat_linux_arm64 "$OUT"/aeat_darwin_amd64 "$OUT"/aeat_darwin_arm64
+          (
+            cd "$OUT"
+            cat <<EOF >SHA256SUMS
+          ${SHA_LINUX_AMD64}  aeat_linux_amd64
+          ${SHA_LINUX_ARM64}  aeat_linux_arm64
+          ${SHA_DARWIN_AMD64}  aeat_darwin_amd64
+          ${SHA_DARWIN_ARM64}  aeat_darwin_arm64
+          EOF
+            sha256sum --strict -c SHA256SUMS
+          )
+          cat "$OUT/SHA256SUMS"
+      - name: Attest the four binaries
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/release/aeat_linux_amd64
+            dist/release/aeat_linux_arm64
+            dist/release/aeat_darwin_amd64
+            dist/release/aeat_darwin_arm64
+      # gh refuses --notes-from-tag with -R, so the notes go through a file.
+      # actions/checkout leaves the tag as a ref to the commit, without its
+      # annotation, so the annotation comes from the API: the ref names the
+      # tag object, and the tag object holds the message. No git credentials.
+      - name: Notes from the tag annotation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ref="repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG"
+          if [ "$(gh api "$ref" -q .object.type)" != tag ]; then
+            echo "release: $TAG is not an annotated tag; its message is the release notes (docs/releasing.md)"
+            exit 1
+          fi
+          tag_sha=$(gh api "$ref" -q .object.sha)
+          notes="$RUNNER_TEMP/release-notes.md"
+          gh api "repos/$GITHUB_REPOSITORY/git/tags/$tag_sha" -q .message >"$notes"
+          if ! grep -q '[^[:space:]]' "$notes"; then
+            echo "release: the annotation of $TAG is empty; its message is the release notes (docs/releasing.md)"
+            exit 1
+          fi
+          cat "$notes"
+          echo "NOTES=$notes" >>"$GITHUB_ENV"
+      # A tag with a hyphen (v0.1.0-pre.1, v0.2.0-rc.1) is a pre-release.
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          pre=()
+          case "$TAG" in *-*) pre=(--prerelease) ;; esac
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --verify-tag "${pre[@]}" \
+            --title "$TAG" --notes-file "$NOTES" \
+            "$OUT/aeat_linux_amd64" "$OUT/aeat_linux_arm64" \
+            "$OUT/aeat_darwin_amd64" "$OUT/aeat_darwin_arm64" \
+            "$OUT/SHA256SUMS" THIRD_PARTY_NOTICES

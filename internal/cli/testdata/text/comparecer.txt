@@ -1,0 +1,6 @@
+$ aeat notifications comparecer 0000000000001 --out OUT
+✓ Comparecencia hecha en 0000000000001
+  Cuenta como notificada desde ahora: sus plazos empiezan a contar.
+  OUT/0000000000001.pdf
+  OUT/0000000000001-certificate.pdf
+  OUT/0000000000001.json

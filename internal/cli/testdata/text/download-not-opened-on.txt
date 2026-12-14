@@ -1,0 +1,4 @@
+$ aeat notifications download 0000000000001 --out OUT
+✗ Esta notificación todavía no está abierta.
+→ aeat notifications comparecer 0000000000001
+[exit 3]

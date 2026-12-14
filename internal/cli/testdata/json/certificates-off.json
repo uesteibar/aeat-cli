@@ -1,0 +1,1 @@
+{"v":1,"ok":false,"error":{"code":"certificates_request_off","message":"La petición de certificados está desactivada en este broker. No se ha enviado nada a la AEAT.\nSolo el administrador del broker puede activarla: sudo aeat config set certificates.request on"}}

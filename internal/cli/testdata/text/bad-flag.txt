@@ -1,0 +1,4 @@
+$ aeat notifications list --pendng
+✗ Opción desconocida: --pendng.
+→ aeat notifications list --help
+[exit 2]

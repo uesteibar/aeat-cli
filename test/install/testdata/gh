@@ -1,0 +1,70 @@
+#!/bin/sh
+# A stand-in for gh in the tests of install.sh. It checks attestations in
+# $FAKE_GH_RELEASES/attestations and appends each call to $FAKE_GH_LOG.
+set -eu
+printf '%s\n' "$*" >>"$FAKE_GH_LOG"
+case "${1:-} ${2:-}" in
+"attestation verify")
+	# $FAKE_GH_RELEASES/attestations has one line for each attestation:
+	# the SHA-256 of the file, the repository, the workflow that signed,
+	# and the git ref of the build. A file verifies when one line has its
+	# hash and the three values that the caller asks for.
+	shift 2
+	file=
+	repo=
+	workflow=
+	ref=
+	while [ $# -gt 0 ]; do
+		case $1 in
+		-R | --repo)
+			repo=$2
+			shift 2
+			;;
+		--signer-workflow)
+			workflow=$2
+			shift 2
+			;;
+		--source-ref)
+			ref=$2
+			shift 2
+			;;
+		-*)
+			echo "fake gh: unknown flag $1" >&2
+			exit 2
+			;;
+		*)
+			file=$1
+			shift
+			;;
+		esac
+	done
+	if [ -n "${FAKE_GH_ATTESTATIONS_DOWN:-}" ]; then
+		echo "Error: failed to fetch attestations from $repo: HTTP 503" >&2
+		exit 1
+	fi
+	if command -v sha256sum >/dev/null 2>&1; then
+		digest=$(sha256sum "$file")
+	else
+		digest=$(shasum -a 256 "$file")
+	fi
+	digest=${digest%% *}
+	found=
+	if [ -f "$FAKE_GH_RELEASES/attestations" ]; then
+		while read -r d r w s; do
+			if [ "$d $r $w $s" = "$digest $repo $workflow $ref" ]; then
+				found=1
+			fi
+		done <"$FAKE_GH_RELEASES/attestations"
+	fi
+	if [ -z "$found" ]; then
+		echo "Error: failed to fetch attestations from $repo: HTTP 404: Not Found" >&2
+		exit 1
+	fi
+	echo "Loaded digest sha256:$digest for file://$file"
+	echo "✓ Verification succeeded!"
+	;;
+*)
+	echo "fake gh: unexpected call: $*" >&2
+	exit 2
+	;;
+esac

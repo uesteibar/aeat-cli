@@ -1,0 +1,9 @@
+#!/bin/sh
+# A stand-in for systemctl in the tests of install.sh: the broker unit is
+# installed when FAKE_BROKER_INSTALLED is set, and active when
+# FAKE_BROKER_ACTIVE is set too.
+case "${1:-}" in
+cat) [ -n "${FAKE_BROKER_INSTALLED:-}" ] && exit 0 ;;
+is-active) [ -n "${FAKE_BROKER_INSTALLED:-}" ] && [ -n "${FAKE_BROKER_ACTIVE:-}" ] && exit 0 ;;
+esac
+exit 3

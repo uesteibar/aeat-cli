@@ -1,0 +1,4 @@
+$ aeat notifications download 0000000000003 --out OUT
+✓ Descargado 0000000000003
+  OUT/0000000000003.pdf
+  OUT/0000000000003.json
