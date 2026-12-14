@@ -59,9 +59,7 @@ Done. Now, as agent:
 
 Give this to your agent:
 
-With `aeat` you can deal with the AEAT for me: notifications, tax returns, NIF checks. Read `aeat agent-guide` first.
-`aeat notifications comparecer` opens a notification, a legal act: do it only when I ask you.
-You will never have my digital certificate. Do not ask for it or look for it.
+I've set up the `aeat` CLI so you can work with the AEAT for me. Before you use it, run `aeat agent-guide` and follow its rules.
 
 Comparecer: no  → sudo aeat config set notifications.comparecer on
 Certificates: no  → sudo aeat config set certificates.request on

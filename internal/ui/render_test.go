@@ -95,7 +95,7 @@ func TestAHintFollowsItsLineWhenItFits(t *testing.T) {
 func TestTheAgentTextCopiesAsIs(t *testing.T) {
 	for _, lang := range []i18n.Lang{i18n.ES, i18n.EN} {
 		tx := lang.S()
-		prompt := setup.AgentText(tx, true)
+		prompt := setup.AgentText(tx)
 		text := strings.Join(prompt, "\n")
 		e := setup.Event{Kind: setup.KindBox, Text: tx.GiveAgent, Lines: prompt}
 		for _, width := range []int{60, 82, 120} {

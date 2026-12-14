@@ -139,7 +139,7 @@ func TestLineUIAgentTextCopiesAsIs(t *testing.T) {
 	var out bytes.Buffer
 	u := &lineUI{out: &out, errOut: io.Discard, t: i18n.EN.S()}
 	tx := i18n.EN.S()
-	prompt := setup.AgentText(tx, true)
+	prompt := setup.AgentText(tx)
 	u.Show(setup.Event{Kind: setup.KindBox, Text: tx.GiveAgent, Lines: prompt})
 	if want := "\n" + tx.GiveAgent + "\n\n" + strings.Join(prompt, "\n") + "\n\n"; out.String() != want {
 		t.Fatalf("got  %q\nwant %q", out.String(), want)

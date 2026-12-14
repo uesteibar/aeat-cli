@@ -188,10 +188,7 @@ type Setup struct {
 	NextAs              string // user
 	NextAsAny           string
 	GiveAgent           string
-	AgentIntro          string // the agent guide command; the text for the agent, one line each, copied as is
-	AgentComparecer     string
-	AgentCertificates   string // only when certificate requests are on
-	AgentNever          string
+	AgentIntro          string // the agent guide command; the text for the agent, copied as is
 	DeviceLoginNote     string
 	ComparecerOffNote   string
 	CertificatesOffNote string
@@ -526,10 +523,7 @@ var setupEN = Setup{
 	NextAs:              "Now, as %s:",
 	NextAsAny:           "Now, as any user:",
 	GiveAgent:           "Give this to your agent:",
-	AgentIntro:          "With `aeat` you can deal with the AEAT for me: notifications, tax returns, NIF checks. Read `%s` first.",
-	AgentComparecer:     "`aeat notifications comparecer` opens a notification, a legal act: do it only when I ask you.",
-	AgentCertificates:   "`aeat certificates request` asks the AEAT for a certificate in my name, an act: do it only when I ask you.",
-	AgentNever:          "You will never have my digital certificate. Do not ask for it or look for it.",
+	AgentIntro:          "I've set up the `aeat` CLI so you can work with the AEAT for me. Before you use it, run `%s` and follow its rules.",
 	DeviceLoginNote:     "No machine where you use aeat-cli may log in to this device",
 	ComparecerOffNote:   "Comparecer: no",
 	CertificatesOffNote: "Certificates: no",
@@ -870,10 +864,7 @@ var setupES = Setup{
 	NextAs:              "Ahora, como %s:",
 	NextAsAny:           "Ahora, como cualquier usuario:",
 	GiveAgent:           "Dale esto a tu agente:",
-	AgentIntro:          "Con `aeat` puedes tratar con la AEAT por mí: notificaciones, declaraciones, comprobación de NIF. Lee primero `%s`.",
-	AgentComparecer:     "`aeat notifications comparecer` abre una notificación, un acto legal: hazlo solo cuando yo te lo pida.",
-	AgentCertificates:   "`aeat certificates request` pide a la AEAT un certificado en mi nombre, un acto: hazlo solo cuando yo te lo pida.",
-	AgentNever:          "Nunca tendrás mi certificado digital. No lo pidas ni lo busques.",
+	AgentIntro:          "He configurado la CLI `aeat` para que puedas tratar con la AEAT por mí. Antes de usarla, ejecuta `%s` y sigue sus reglas.",
 	DeviceLoginNote:     "Ninguna máquina donde uses aeat-cli debe poder entrar en este dispositivo",
 	ComparecerOffNote:   "Comparecer: no",
 	CertificatesOffNote: "Certificados: no",

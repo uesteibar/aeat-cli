@@ -103,7 +103,7 @@ func uiDemo(s *sc) {
 	s.check(strings.Contains(aha, t.Reached) && strings.Contains(aha, t.Deleted), "the aha moment ends on the count and the deletion")
 	plain := stripANSI(c.raw())
 	s.check(strings.Contains(plain, fmt.Sprintf(t.Deleting, "")), "the path dissolved on the screen before the deletion line")
-	s.check(strings.Contains(strings.ReplaceAll(plain, "\r", ""), "\n"+strings.Join(setup.AgentText(t, false), "\n")+"\n"), "the text for the agent is on the screen as is, to copy")
+	s.check(strings.Contains(strings.ReplaceAll(plain, "\r", ""), "\n"+strings.Join(setup.AgentText(t), "\n")+"\n"), "the text for the agent is on the screen as is, to copy")
 	s.check(!strings.Contains(c.raw(), password) && !strings.Contains(frames, password), "the password never reached the screen")
 
 	dir := filepath.Join(filepath.Dir(filepath.Dir(s.dir)), uiDir, filepath.Base(s.dir))

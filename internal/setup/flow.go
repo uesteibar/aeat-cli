@@ -998,14 +998,10 @@ func wipe(path string, read os.FileInfo) error {
 	return dir.Remove(name)
 }
 
-// AgentText is the text to give the agent, one line each: the rule of
-// certificate requests only when the broker allows them.
-func AgentText(t *i18n.Setup, certificates bool) []string {
-	lines := []string{fmt.Sprintf(t.AgentIntro, agentGuideCommand), t.AgentComparecer}
-	if certificates {
-		lines = append(lines, t.AgentCertificates)
-	}
-	return append(lines, t.AgentNever)
+// AgentText is the text to give the agent. The rules are in the agent
+// guide, so the text only points to it.
+func AgentText(t *i18n.Setup) []string {
+	return []string{fmt.Sprintf(t.AgentIntro, agentGuideCommand)}
 }
 
 // summary is the final block: "Done." and the first command, the text
@@ -1026,7 +1022,7 @@ func (s *session) summary() {
 			next = fmt.Sprintf(s.t.NextAs, s.callers[0])
 		}
 		s.show(Event{Kind: KindCommands, Text: s.t.Done + " " + next, Strong: s.t.Done, Lines: []string{nextCommand}})
-		s.show(Event{Kind: KindBox, Text: s.t.GiveAgent, Lines: AgentText(s.t, s.o.Certificates == config.CertificatesRequestOn)})
+		s.show(Event{Kind: KindBox, Text: s.t.GiveAgent, Lines: AgentText(s.t)})
 	}
 	if s.listen != "" {
 		s.show(Event{Kind: KindNote, Text: s.t.DeviceLoginNote, Hint: doctorCommand})

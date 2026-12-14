@@ -323,7 +323,7 @@ func flowA(t *testing.T, lang i18n.Lang, width int) (frames, screen string) {
 
 	u.Show(setup.Event{Kind: setup.KindCommands, Text: tx.Done + " " + fmt.Sprintf(tx.NextAs, "agent"), Strong: tx.Done,
 		Lines: []string{"aeat notifications list --pending"}})
-	u.Show(setup.Event{Kind: setup.KindBox, Text: tx.GiveAgent, Lines: setup.AgentText(tx, false)})
+	u.Show(setup.Event{Kind: setup.KindBox, Text: tx.GiveAgent, Lines: setup.AgentText(tx)})
 	u.Show(setup.Event{Kind: setup.KindNote, Text: tx.ComparecerOffNote, Hint: configSet + setup.KeyComparecer + " " + config.ComparecerOn})
 	u.Show(setup.Event{Kind: setup.KindNote, Text: tx.CertificatesOffNote, Hint: configSet + setup.KeyCertificatesRequest + " " + config.CertificatesRequestOn})
 	line(setup.MarkWarning, tx.CallersReloginYou)
@@ -405,7 +405,7 @@ func TestFlowAGoldenFrames(t *testing.T) {
 
 // copyable reports a line of the text to copy, which never wraps.
 func copyable(lang i18n.Lang, l string) bool {
-	return slices.Contains(setup.AgentText(lang.S(), true), l)
+	return slices.Contains(setup.AgentText(lang.S()), l)
 }
 
 func golden(t *testing.T, name, got string) {

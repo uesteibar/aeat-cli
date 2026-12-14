@@ -512,10 +512,9 @@ func TestMissingFlags(t *testing.T) {
 	}
 }
 
-// The text for the agent covers aeat as a whole in at most 4 lines, sends
-// the agent to its guide, and names certificate requests only when the
-// broker allows them.
-func TestTheAgentTextFollowsTheCertificateSwitch(t *testing.T) {
+// The text for the agent is one line that sends the agent to its guide,
+// whatever the certificate switch.
+func TestTheAgentTextPointsToTheGuide(t *testing.T) {
 	for _, lang := range []i18n.Lang{i18n.ES, i18n.EN} {
 		for _, certificates := range []string{config.CertificatesRequestOff, config.CertificatesRequestOn} {
 			t.Run(string(lang)+" "+certificates, func(t *testing.T) {
@@ -531,14 +530,8 @@ func TestTheAgentTextFollowsTheCertificateSwitch(t *testing.T) {
 					t.Fatalf("no text for the agent:\n%s", e.ui.screen())
 				}
 				lines := e.ui.events[i].Lines
-				if len(lines) > 4 || !strings.Contains(lines[0], agentGuideCommand) {
+				if len(lines) != 1 || lines[0] != fmt.Sprintf(tx.AgentIntro, agentGuideCommand) {
 					t.Fatalf("text for the agent:\n%s", strings.Join(lines, "\n"))
-				}
-				if !slices.Contains(lines, tx.AgentComparecer) || lines[len(lines)-1] != tx.AgentNever {
-					t.Fatalf("the rules are missing:\n%s", strings.Join(lines, "\n"))
-				}
-				if got, want := slices.Contains(lines, tx.AgentCertificates), certificates == config.CertificatesRequestOn; got != want {
-					t.Fatalf("certificates %s, rule shown %v:\n%s", certificates, got, strings.Join(lines, "\n"))
 				}
 			})
 		}

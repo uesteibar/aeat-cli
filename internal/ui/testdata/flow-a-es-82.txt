@@ -58,9 +58,7 @@ Listo. Ahora, como agent:
 
 Dale esto a tu agente:
 
-Con `aeat` puedes tratar con la AEAT por mí: notificaciones, declaraciones, comprobación de NIF. Lee primero `aeat agent-guide`.
-`aeat notifications comparecer` abre una notificación, un acto legal: hazlo solo cuando yo te lo pida.
-Nunca tendrás mi certificado digital. No lo pidas ni lo busques.
+He configurado la CLI `aeat` para que puedas tratar con la AEAT por mí. Antes de usarla, ejecuta `aeat agent-guide` y sigue sus reglas.
 
 Comparecer: no  → sudo aeat config set notifications.comparecer on
 Certificados: no  → sudo aeat config set certificates.request on
