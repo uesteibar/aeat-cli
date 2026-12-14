@@ -1,70 +1,52 @@
-# aeat-cli
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
+    <img alt="AEAT-CLI" src="docs/assets/logo-light.svg" width="432">
+  </picture>
+</p>
 
-A command-line tool that lets humans and AI agents work with the Spanish tax agency (AEAT) with the digital certificate of the user, without giving them the certificate.
+<p align="center"><em>Hacienda somos todos. Hasta los agentes.</em></p>
 
-`aeat-cli` is an unofficial project and is not affiliated with or endorsed by the AEAT or the FNMT.
+A command-line tool that lets humans and AI agents work with the Spanish tax agency (AEAT) from the terminal, with your digital certificate, without giving them the certificate.
 
-Status: pre-release, Linux and macOS. Tested against the production AEAT with a real certificate: notifications, declarations and 7 of the 13 certificate types.
+> [!WARNING]
+> **Use at your own risk.** `aeat-cli` is an unofficial project, not affiliated with or endorsed by the AEAT or the FNMT. It acts with your digital certificate, and some actions have legal effect: opening a notification (`comparecer`) counts as receiving it, and the AEAT records every certificate request. It comes with no warranty ([LICENSE](LICENSE)). You are responsible for what it does in your name. Check anything important on the AEAT website.
 
 Every command, with examples: [docs/commands.md](docs/commands.md).
 
 ## Install
 
-**Start with [docs/install.md](docs/install.md).** It tells you which setup to choose and, for your setup, on which machine you run each command:
+Pick one. Linux with systemd, or macOS 14+. What each one protects, and what it does not: [Security model](#security-model).
 
-| Setup | Broker (keeps the certificate) | Where you use aeat-cli | On the broker machine | On the machine where you use aeat-cli |
-|---|---|---|---|---|
-| **A: one machine** | Same machine | Same machine | install, `sudo aeat setup --cert FILE` → *En esta máquina* | nothing else |
-| **B: broker on another machine** | A Linux device (Raspberry Pi, server) | Your computer | install, `sudo aeat setup --cert FILE` → *En otra máquina*, then `sudo aeat callers approve CODE` | install, `aeat connect HOST` |
+### 💻 One machine
 
-Choose B when a program on the machine where you use aeat-cli could become root. B protects the key only if that machine cannot administer the broker machine, also through another computer: [the checks](docs/install.md#5-setup-b-make-sure-that-the-machine-where-you-use-aeat-cli-cannot-administer-the-broker-machine).
-
-The details of the install command follow.
-
-On a Linux machine with systemd (x86_64 or aarch64), or a Mac with macOS 14 or later (Apple Silicon or Intel):
+The `aeat` command and the broker that keeps your certificate run on your computer. Simplest.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/uesteibar/aeat-cli/main/install.sh | sh
-```
-
-The command pipes `install.sh` from the `main` branch over HTTPS. The script downloads `aeat_linux_<arch>` (or `aeat_darwin_<arch>` on a Mac) and `SHA256SUMS` of the newest release (pre-releases included; `AEAT_VERSION=v0.1.0` picks another one) with `curl` over HTTPS, checks the SHA-256, checks the build attestation when `gh` is installed, and installs the binary at `/usr/local/bin/aeat` as a file of root. It asks for your password through `sudo` only to copy the binary there, and checks the hash again after copying to the root-owned file. Before it writes or runs anything as root, it checks that only root can change `/usr/local/bin`, `/usr/local/bin/aeat`, `/usr/local/lib/aeat` and the folders above them. Otherwise it stops and says how to fix it.
-
-A release is as trustworthy as the maintainer's GitHub account. The attestation proves that this repository's workflow built the binary from the tag, and `gh attestation verify` checks it. When `gh` is installed, any failure of `gh attestation verify` stops the install. When `gh` is missing, the script says in one line that provenance was not checked and goes on with HTTPS and SHA-256.
-
-What comes next depends on the machine.
-
-**On the machine that keeps the certificate** (also when you use aeat-cli there), put the certificate in memory and set up aeat:
-
-```sh
-cp your-certificate.p12 /dev/shm/
-sudo aeat setup --cert /dev/shm/your-certificate.p12
-```
-
-For a test against the AEAT test environment, add `--env preproduction`.
-
-Setup asks where you want to use aeat-cli. Answer *En esta máquina*, or *En otra máquina*, and then this machine only keeps the certificate.
-
-**On a machine that uses a broker elsewhere**, install with the same command and ask that broker for access. HOST is the address of the machine that keeps the certificate:
-
-```sh
-aeat connect HOST
-```
-
-It prints a code. Approve it on the machine that keeps the certificate with `sudo aeat callers approve CODE`.
-
-### On a Mac
-
-The same command installs `aeat_darwin_arm64` or `aeat_darwin_amd64` at `/usr/local/bin/aeat` (`root:wheel`, 0755). The binaries are not signed with an Apple Developer ID: `curl` downloads them without the quarantine attribute, so macOS runs them, and the script removes that attribute if it ever finds one.
-
-macOS has no `/dev/shm`, so setup reads the `.p12` from the disk and says that a deleted file may leave copies in snapshots and Time Machine backups:
-
-```sh
 sudo aeat setup --cert your-certificate.p12
 ```
 
-On an Intel Mac with Homebrew, `/usr/local/bin` belongs to your user, and setup refuses it: another program could take the place of the broker's binary. It prints `sudo chown root:wheel /usr/local/bin && sudo chmod go-w /usr/local/bin` as the fix; after it, Homebrew needs `sudo` to link into that folder.
+### 💻 → 🔐 Two machines
 
-On a Mac that is already set up, the script copies nothing: only the installed binary may authorize a new one in the keychain, so it puts the files it checked in a folder that only root reads and runs `sudo aeat update --from DIR --version TAG --yes`.
+You use `aeat` on your computer, and your certificate stays on a separate Linux device, the broker (a Raspberry Pi, a server). Even root on your computer cannot reach the key.
+
+1. 🔐 On the broker:
+   ```sh
+   curl -fsSL https://raw.githubusercontent.com/uesteibar/aeat-cli/main/install.sh | sh
+   sudo aeat setup --cert your-certificate.p12   # choose "On another machine"
+   ```
+2. 💻 On your computer:
+   ```sh
+   curl -fsSL https://raw.githubusercontent.com/uesteibar/aeat-cli/main/install.sh | sh
+   aeat connect BROKER-ADDRESS                   # prints a code
+   ```
+3. 🔐 On the broker:
+   ```sh
+   sudo aeat callers approve CODE
+   ```
+
+This keeps the key safe only if your computer cannot administer the broker (no SSH into it). More detail: [docs/install.md](docs/install.md).
 
 ## Updates
 

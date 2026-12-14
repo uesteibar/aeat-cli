@@ -40,6 +40,23 @@ curl -fsSL https://raw.githubusercontent.com/uesteibar/aeat-cli/main/install.sh 
 
 The command only copies the program to `/usr/local/bin/aeat`; it does not decide the role of the machine. If `gh` is installed, the script also checks the GitHub build attestation with `gh attestation verify` and stops on failure. Without `gh`, it prints a warning line and relies on HTTPS and SHA-256.
 
+### What the install script checks
+
+The command pipes `install.sh` from the `main` branch over HTTPS. The script downloads `aeat_linux_<arch>` (or `aeat_darwin_<arch>` on a Mac) and `SHA256SUMS` of the newest release (pre-releases included; `AEAT_VERSION=v0.1.0` picks another one) with `curl` over HTTPS and checks the SHA-256. Before it writes or runs anything as root, it checks that only root can change `/usr/local/bin`, `/usr/local/bin/aeat`, `/usr/local/lib/aeat` and the folders above them; otherwise it stops and says how to fix it. It asks for your password through `sudo` only to copy the binary, and checks the hash again after the copy.
+
+A release is as trustworthy as the maintainer's GitHub account. The attestation proves that this repository's workflow built the binary from the tag.
+
+### On a Mac
+
+- The binaries are not signed with an Apple Developer ID. `curl` downloads them without the quarantine attribute, so macOS runs them, and the script removes that attribute if it ever finds one.
+- macOS has no `/dev/shm`, so setup reads the `.p12` from the disk and says that a deleted file may leave copies in snapshots and Time Machine backups.
+- On an Intel Mac with Homebrew, `/usr/local/bin` belongs to your user, and the script and setup refuse it: another program could replace the broker's binary. The fix is `sudo chown root:wheel /usr/local/bin && SUDO_ASKPASS="$__hermes_sudo_dir/a" sudo "${__hermes_sudo_o[@]}" chmod go-w /usr/local/bin`; after it, Homebrew needs `sudo` to link into that folder.
+- On a Mac that is already set up, the script copies nothing: only the installed binary may authorize a new one in the keychain. It puts the checked files in a folder that only root reads and runs `sudo aeat update --from DIR --version TAG --yes`.
+
+### Test environment
+
+Add `--env preproduction` to `sudo aeat setup` to use the AEAT test environment.
+
 ## 3. Setup A: one machine
 
 Everything happens on the same machine.
